@@ -2,28 +2,49 @@
 import pandas as pd
 
 
+
 x = input("Enter the file name: ")
-if not x.lower().endswith(".xlsx"):
+if not x.lower().endswith((".xlsx", ".csv")):
     x += ".xlsx"
 
-
+na_values=["NA", "--", "-", "n/a", "N/A", "na",
+                        "NaN", "nan", "null", "Null", "NULL"]
 try:
-    df = pd.read_excel(
-        x,
-        keep_default_na=False,
-        na_values=["NA", "--", "-", "n/a", "N/A", "na",
-                "NaN", "nan", "null", "Null", "NULL"]
-    )
+    if x.lower().endswith(".xlsx"):
+        df = pd.read_excel(x,
+                keep_default_na=False, na_values=na_values
 
-    df_cleaned = df.replace(r'^\s*$', pd.NA, regex=True)
+            )
+    elif x.lower().endswith(".csv"):
+        df = pd.read_csv(x,
+    skipinitialspace=True,
+    keep_default_na=False, na_values=na_values
+
+            )
+    else:
+        print("Unsupported file type. Please enter a .xlsx or .csv file.")
+        exit()
+
+    df_cleaned = df.map(
+    lambda value: value.strip() if isinstance(value, str) else value)
+    df_cleaned = df_cleaned.replace(r"^\s*$", pd.NA, regex=True).replace(
+    na_values, pd.NA
+)
 except FileNotFoundError:
     print("File not found. Please check the file name and try again.")
     exit()
+except PermissionError:
+    print("Permission denied. Please check the file permissions and try again.")
+    exit()
+except (ValueError, pd.errors.ParserError, ImportError) as e:
+    print("Unable to read the file:", e)
+    exit()
+
 
 def missing_values(df_cleaned):
 
     if df_cleaned.isnull().sum().sum() == 0:
-        print("There are no missing values in the Excel file.")
+        print("There are no missing values in the file.")
         return df_cleaned
 
     print("Missing values:", df_cleaned.isnull().sum().sum())
@@ -89,7 +110,7 @@ def missing_values(df_cleaned):
             print("Invalid choice.")
 
         if changed:
-            print("Changes made successfully.")
+            print("Missing values filled.")
             print(df_cleaned)
 
     else:
@@ -217,6 +238,16 @@ def duplicate_values(df_cleaned):
     return df_cleaned
 
 
+def clean_report(df_cleaned):
+    print("\n========== DATA CLEANING REPORT ==========")
+    print("Remaining rows:", df_cleaned.shape[0])
+    print("Total columns:", df_cleaned.shape[1])
+    print("Total missing values:", df_cleaned.isnull().sum().sum())
+    print("\nMissing values in each column:")
+    print(df_cleaned.isnull().sum())
+    print("\nRemaining duplicate rows:", df_cleaned.duplicated().sum())
+    print("==========================================")
+
 if __name__ == "__main__":
 
     print("Welcome to the Data Cleaning Program!")
@@ -238,7 +269,11 @@ if __name__ == "__main__":
 
         elif choice == '3':
             print("Exiting the program.")
-            df_cleaned.to_excel("cleaned_" + x, index=False)
+            clean_report(df_cleaned)
+            if x.lower().endswith(".xlsx"):
+                df_cleaned.to_excel("cleaned_" + x, index=False)
+            elif x.lower().endswith(".csv"):
+                df_cleaned.to_csv("cleaned_" + x, index=False)
             print("Cleaned file saved successfully.")
             break
 
