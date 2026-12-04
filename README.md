@@ -31,7 +31,7 @@ pip install -r requirements.txt
 Run the program:
 
 ```bash
-python data_cleaner.py
+python data-cleaner.py
 ```
 
 Enter the Excel filename when prompted and follow the menu.
