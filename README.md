@@ -1,6 +1,6 @@
-# Excel Data Cleaner
+# File Data Cleaner
 
-A Python command-line tool built using Pandas to clean Excel datasets.
+A Python command-line tool built using Pandas to clean file datasets - CSV and Excel
 
 ## Features
 
@@ -10,7 +10,7 @@ A Python command-line tool built using Pandas to clean Excel datasets.
 - Detect duplicate rows and duplicate values in selected columns.
 - Remove duplicate records.
 - Undo the most recent cleaning operation.
-- Export the cleaned dataset to an Excel file.
+- Export the cleaned dataset to an file.
 
 ## Technologies Used
 
@@ -34,15 +34,12 @@ Run the program:
 python data-cleaner.py
 ```
 
-Enter the Excel filename when prompted and follow the menu.
+Enter the filename when prompted and follow the menu.
 
 ## Learning Outcomes
 
-This project helped me practise Python functions, Pandas DataFrames, data cleaning, conditional logic, and basic file handling.
+This project helped me practice Python functions, Pandas DataFrames, data cleaning, conditional logic, and basic file handling.
 
 ## Future Improvements
-
-- Error handling for invalid files.
-- Cleaning summary reports.
-- Support for CSV files.
+- Take multiple files at the same time to clean.
 - More flexible missing-value handling.
