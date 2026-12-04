@@ -1,19 +1,24 @@
 
 import pandas as pd
+from pathlib import Path
 
 x = input("Enter the file name: ")
 if not x.lower().endswith(".xlsx"):
     x += ".xlsx"
 
-df = pd.read_excel(
-    x,
-    keep_default_na=False,
-    na_values=["NA", "--", "-", "n/a", "N/A", "na",
-               "NaN", "nan", "null", "Null", "NULL"]
-)
 
-df_cleaned = df.replace(r'^\s*$', pd.NA, regex=True)
+try:
+    df = pd.read_excel(
+        x,
+        keep_default_na=False,
+        na_values=["NA", "--", "-", "n/a", "N/A", "na",
+                "NaN", "nan", "null", "Null", "NULL"]
+    )
 
+    df_cleaned = df.replace(r'^\s*$', pd.NA, regex=True)
+except FileNotFoundError:
+    print("File not found. Please check the file name and try again.")
+    exit()
 
 def missing_values(df_cleaned):
 
