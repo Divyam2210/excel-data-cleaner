@@ -89,7 +89,7 @@ def missing_values(df_cleaned):
             print("Invalid choice.")
 
         if changed:
-            print("Missing values filled.")
+            print("Changes made successfully.")
             print(df_cleaned)
 
     else:
