@@ -1,6 +1,6 @@
 
 import pandas as pd
-from pathlib import Path
+
 
 x = input("Enter the file name: ")
 if not x.lower().endswith(".xlsx"):
